@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Railway Interlocking Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="header">
+<div class="title">RAILWAY INTERLOCKING CONTROL PANEL</div>
+<div class="subtitle">STATION A ↔ STATION B</div>
+<div id="clock"></div>
+</div>
+
+<div class="main-container">
+<div class="left-panel">
+<div class="panel-title">POINT MACHINE</div>
+<button onclick="togglePoint12()">P12 N/R</button> <span id="p12Status">NORMAL</span><br><br>
+<button onclick="togglePoint13()">P13 N/R</button> <span id="p13Status">NORMAL</span>
+</div>
+
+<div class="center-panel">
+<svg id="mimicPanel" viewBox="0 0 1400 600">
+<line id="tc10" x1="120" y1="300" x2="420" y2="300" class="track"/>
+<line id="tcd" x1="420" y1="300" x2="980" y2="300" class="track"/>
+<line id="tc11" x1="980" y1="300" x2="1280" y2="300" class="track"/>
+<line id="tcf" x1="420" y1="300" x2="620" y2="180" class="track"/>
+<line id="tce" x1="620" y1="180" x2="780" y2="180" class="track"/>
+<line id="tcg" x1="780" y1="180" x2="980" y2="300" class="track"/>
+<circle id="sigT3" cx="180" cy="260" r="18" class="signalRed"/>
+<circle id="sigN4" cx="1220" cy="260" r="18" class="signalRed"/>
+<g id="train" visibility="hidden">
+<rect x="-25" y="-12" width="50" height="24" class="trainBody"/>
+</g>
+</svg>
+<div class="controls">
+<button onclick="setMainRoute()">SET MAIN ROUTE</button>
+<button onclick="setLoopRoute()">SET LOOP ROUTE</button>
+<button onclick="startTrain()">START TRAIN</button>
+<button onclick="cancelRoute()">EMERGENCY CANCEL</button>
+</div>
+</div>
+
+<div class="right-panel">
+<table>
+<tr><td>Route</td><td id="routeDisplay">NONE</td></tr>
+<tr><td>T3</td><td id="sigT3Txt">RED</td></tr>
+<tr><td>N4</td><td id="sigN4Txt">RED</td></tr>
+<tr><td>Train</td><td id="trainId">NONE</td></tr>
+<tr><td>Speed</td><td id="speed">40 km/h</td></tr>
+</table>
+</div>
+</div>
+
+<div class="bottom-panel">
+<div id="eventLog"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

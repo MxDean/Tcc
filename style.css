@@ -1,0 +1,15 @@
+body{background:#000;color:#fff;font-family:Arial}
+.header{text-align:center;padding:10px;color:#0ff}
+.main-container{display:flex}
+.left-panel,.right-panel{width:250px;padding:10px}
+.center-panel{flex:1}
+#mimicPanel{width:100%;height:600px;border:1px solid #0ff}
+.track{stroke:#777;stroke-width:10}
+.route{stroke:#0f0}
+.occupied{stroke:red}
+.signalRed{fill:red}
+.signalGreen{fill:lime}
+.signalYellow{fill:yellow}
+.trainBody{fill:#0ff}
+#eventLog{height:150px;overflow:auto;border:1px solid #0ff;padding:5px}
+button{margin:4px}
